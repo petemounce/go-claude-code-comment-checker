@@ -1,0 +1,14 @@
+---
+# https://pre-commit.com/#creating-new-hooks
+- id: code-comment-checker
+  name: Remove unnecessary code comments
+  description: |
+    If code comments are necessary to explain what code is doing, this is a code-smell. The code should be refactored to be more self-explanatory. If the code comment is not necessary, it should be removed to avoid rot and confusion.
+
+    > Code is like humour. If you need to explain it, it's bad.
+  language: golang
+  language_version: "1.24"
+  entry: comment-checker
+  args:
+    # Out of the box, make actionable to at least opencode:
+    - '--prompt "DETECTED:\n{{comments}}\nFix it."'
